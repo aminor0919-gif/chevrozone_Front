@@ -1,0 +1,75 @@
+extends ../index
+block content
+
+  input(type="hidden" name="producto_id" id="producto_id" value=`${producto_id}`)
+  input(type="hidden", name="stock" id="qty-stock" value="")
+
+  section.page-section(style="padding-top: 60px")
+    .container
+
+      .row.product-single
+        .col-md-6
+          .product-single-thumbnail
+            img.img-responsive(src='/img/products/product-1-big.jpg' alt='')
+          
+        .col-md-6
+          
+          h2.product-title Nombre del producto
+          
+          .product-availability
+            | Disponibilidad:  &nbsp;
+            strong En stock &nbsp;
+            span.stock 
+            | &nbsp; pieza(s)
+          
+          .notificacion-stock
+          
+          hr.page-divider.small
+
+          .product-price 
+
+          hr.page-divider
+          
+          .product-text
+
+          hr.page-divider
+
+          .buttons
+            .quantity
+              button.btn.rmv-quantity
+                i.fa.fa-minus
+              input.form-control.qty(type='number' step='1' min='1' name='quantity' value='1' readonly)
+              button.btn.add-quantity
+                i.fa.fa-plus
+            button.btn.btn-theme.btn-cart.btn-icon-left.btn-agrega-producto-carrito
+              i.fa.fa-shopping-cart
+              | Agregar al carrito
+          br
+          .notify
+
+          hr.page-divider
+
+          table
+            tbody
+              tr
+                td.title Clave:
+                td.clave
+              tr
+                td.title Clave Alterna:
+                td.clave_alterna 
+
+
+  section.page-section
+    .container
+
+      h2.section-title.section-title-lg
+        span Productos Relacionados
+
+      .row.productos-relacionados
+
+  script.
+    //- eventos generales de la pagina
+    $(function(){
+      new Producto().productoEventos();
+    });
+

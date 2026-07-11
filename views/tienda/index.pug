@@ -1,0 +1,69 @@
+extends ../index
+block content
+
+  section.page-section.breadcrumbs
+
+    input(type="hidden", id="categoria" name="categoria" value=`${categoria}`)
+    input(type="hidden", id="departamento" name="departamento" value=`${departamento}`)
+    input(type="hidden", id="query" name="departamento" value=`${query}`)
+
+    input(type="hidden", id="skip" value='12')
+
+    .container
+      .page-header
+        h1 Tienda
+      ul.breadcrumb
+
+  section.page-section.with-sidebar
+    .container
+
+      .row
+
+        aside#sidebar.col-md-3.sidebar
+
+          .widget
+            form.widget-search(action="/tienda")
+              input.form-control(type='text' name="query" placeholder='¿Qué es lo que buscas?' value=`${query || ''}` )
+              button(type="submit")
+                i.fa.fa-search
+
+          .widget.shop-categories
+            h4.widget-title Categor&iacute;as
+            .widget-content
+              ul.contiene_lista_de_categorias
+
+        .col-md-9.content#content
+
+          .shop-sorting
+            .row
+              .col-sm-8
+
+                .contiene_cantidad_de_productos(style="")
+                  p(style=" margin: 0px;") Productos Encontrados:
+                    b
+                      span.contiene_cantidad
+                  small  Dirígete hacia abajo de la pagina para mostrar todos los productos
+
+              .col-sm-4.text-right-sm
+
+                a.btn.btn-theme.btn-theme-transparent.btn-theme-sm#vistaLista(href='javascript:;')
+                  img(src='/img/icons/icon-list.png' alt='')
+
+                a.btn.btn-theme.btn-theme-transparent.btn-theme-sm#vistaGrid(href='javascript:;')
+                  img(src='/img/icons/icon-grid.png' alt='')
+
+          .contiene_productos
+
+            .row#contieneProductosGrid
+            //- .row.products.grid
+            .row 
+              .col(style="text-align: center;")
+                a.btn.btn-primary#muestraMas Cargar Más Productos
+
+  script.
+    //- eventos generales de la pagina
+    $(function(){
+      new Tienda().tiendaEventos();
+    });
+
+

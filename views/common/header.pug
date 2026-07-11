@@ -1,0 +1,57 @@
+//- contiene todo el header del sitio 
+header.header
+
+  //- header responsive wrapper
+  .header-wrapper
+    .container
+
+      //- contiene el logo del sitio web
+      .logo
+        a(href='/')
+          img(src='/img/logo.jpg' alt='Chevrozone')
+
+      //- buscador del sitio web
+      form.header-search(action="/tienda")
+        input.form-control(type='text' name="query" placeholder='¿Qué es lo que buscas?')
+        button(type="submit")
+          i.fa.fa-search
+
+      //- item de carrito
+      .header-cart
+        .cart-wrapper
+          
+          //- item que lanza el modal de carrito
+          a.btn.btn-theme-transparent(href='#' data-toggle='modal' data-target='#popup-cart')
+            i.fa.fa-shopping-cart
+            span.hidden-xs  
+              | &nbsp;
+              span.cantidad_productos_en_resumen 0
+              | &nbsp; item(s) - &nbsp;
+              span.subtotal_productos_en_resumen $ 0.0 
+            i.fa.fa-angle-down
+          
+          //- item de toggle
+          a.menu-toggle.btn.btn-theme-transparent(href='#')
+            i.fa.fa-bars
+
+  //- navegacion
+  .navigation-wrapper
+    .container
+
+      //- menu de navegacion
+      nav.navigation.closed.clearfix
+
+        //- icono de inicio
+        a.menu-toggle-close.btn(href='#')
+          i.fa.fa-times
+
+        //- item de navegacion
+        ul.nav.sf-menu
+          li
+            a(href='/') Inicio
+          li
+            a(href='/nosotros') Nosotros
+          li
+            a(href='/tienda') Tienda
+          li
+            a(href='/contacto') Contacto

@@ -1,0 +1,108 @@
+extends ../index
+block content
+
+  //- section.page-section.breadcrumbs
+
+    .container
+      .page-header
+        h1 Terminar Pedido
+      ul.breadcrumb
+
+  section.page-section.detalles-compra
+
+    form.container#formularioPago
+      .row
+        .col-sm-12.col-md-6.col-lg-8
+          div.detalles-compra-contacto
+          
+            .panel.panel-default
+              .panel-heading
+                h3 Completar Pedido
+
+              .panel-body
+                h3 Datos de contacto
+                .row
+                  .col-sm-12.col-md-6.col-lg-6
+                    label(for="nombre") Nombre *
+                    input#nombre(class="form-control required" name="com_nombre" type='text' placeholder='Ingresa tu nombre completo' required)
+
+                  .col-sm-12.col-md-6.col-lg-6
+                    label(for="telefono") Teléfono *
+                    input#telefono(class="form-control required" name="com_telefono" type='text' placeholder='Ingresa tu número de teléfono' required)
+
+                  .col-sm-12.col-md-6.col-lg-6
+                    label(for="correo") Correo *
+                    input#correo(class="form-control required" name="com_correo" type='email' placeholder='Ingresa tu correo electrónico' required)
+
+                hr
+
+                h3 Datos de envio
+                .row
+                  .col-sm-12.col-md-12.col-lg-6
+                    label(for="direccion") Dirección *
+                    input#direccion(class="form-control required" name="com_direccion" type='text' placeholder='Ingresa tu dirección' required)
+
+                  .col-sm-12.col-md-12.col-lg-3
+                    label(for="no_exterior") No. Exterior *
+                    input#no_exterior(class="form-control required" name="com_no_exterior" type='text' required)
+
+                  .col-sm-12.col-md-12.col-lg-3
+                    label(for="no_interior") No. Interior
+                    input#no_interior(class="form-control" name="com_no_interior" type='text')
+
+                .row
+                  .col-sm-12.col-md-12.col-lg-5
+                    label(for="colonia") Colonia *
+                    input#colonia(class="form-control required" name="com_colonia" type='text' placeholder='Ingresa tu colonia' required)
+
+                  .col-sm-12.col-md-12.col-lg-3
+                    label(for="codigo_postal") Código Postal *
+                    input#codigo_postal(class="form-control required" name="com_codigo_postal" type='text' placeholder='Ingresa tu código postal' required)
+
+                  .col-sm-12.col-md-12.col-lg-4
+                    label(for="estado") Estado *
+                    input#estado(class="form-control required" name="com_estado" type='text' placeholder='Ingresa tu estado' required)
+
+                .row
+                  .col-sm-12.col-md-12.col-lg-4
+                    label(for="ciudad") Ciudad *
+                    input#ciudad(class="form-control required" name="com_ciudad" type='text' placeholder='Ingresa tu ciudad' required)
+
+                  .col-sm-12.col-md-12.col-lg-8
+                    label(for="comentarios") Comentarios
+                    input#comentarios(class="form-control" name="com_comentarios" type='text' placeholder='Ingresa tus comentarios')
+
+
+              .panel-footer.text-right
+                //- button(type="submit") ENVIAR
+                #paypal-button-container
+
+            .contiene-notificaciones
+
+        .col-sm-12.col-md-6.col-lg-4
+          .detalles-compra-resumen
+
+            .panel.panel-default
+              .panel-heading
+                h3 Resumen de compra
+
+              .panel-body
+                .card-items-inner
+                  #contiene-productos-resumen
+
+              .panel-footer
+                .media
+                  p.pull-right.item-price.summary-total
+                  .media-body
+                    input(type="hidden", name="com_total" class="summary-total-input")
+                    h4.media-heading.item-title.summary Total
+
+          .contiene-pago-seguro-imagen.text-center
+            img(src="/img/payments/pago-seguro.png", style="width: 25%; margin-right: 15px;")
+            img(src="/img/payments/pago-seguro-paypal.png", style="width: 50%;")
+
+  script.
+    //- eventos generales de la pagina
+    $(function(){
+      new Pago().pagoEventos();
+    });

@@ -1,0 +1,49 @@
+//- header top
+.top-bar
+
+  //- container de header top
+  .container
+
+    //- clase para alinear a izquierda
+    .top-bar-left
+
+      //- items de top header
+      ul.list-inline
+
+        //- item de acceso a sistema
+        //- li.icon-user
+        //-   a(href='/login')
+        //-     img(src='/img/icons/icon-1.png' alt='')
+        //-     span Entrar
+
+        //- //- item para registro de nuevo usuario
+        //- li.icon-form
+        //-   a(href='/registro')
+        //-     img(src='/img/icons/icon-2.png' alt='')
+        //-     span
+        //-       | &iquest;A&uacute;n no eres miembro? 
+        //-       span.colored Registrate 
+
+        //- item oara correo de soporte
+        li
+          a(href='mailto:chevrozone@gmail.com')
+            i.fa.fa-envelope
+            span chevrozone@gmail.com
+
+//- clase para alinear a derecha
+    .top-bar-right
+
+      //- items de lado derecho de top bar
+      ul.list-inline
+
+        //- item para acceso a mi cuenta
+        li.hidden-xs
+          a(href='/mi-cuenta') Mi cuenta
+
+        //- item para preguntas frecuentes
+        li.hidden-xs
+          a(href='/preguntas-frecuentes') Preguntas Frecuentes
+
+        //- item para lista de deseos
+        li.hidden-xs
+          a(href='/lista-de-deseos') Lista de deseos

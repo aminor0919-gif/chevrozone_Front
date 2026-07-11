@@ -1,0 +1,131 @@
+doctype html
+head
+  meta(charset='utf-8')
+
+  meta(name='viewport' content='width=device-width, initial-scale=1')
+  meta(http-equiv='X-UA-Compatible' content='IE=edge')
+
+  title Chevrozone
+
+  //- favicon
+  link(rel='shortcut icon' href='/ico/favicon.ico')
+
+  //- plugin bootstrao
+  link(href='/plugins/bootstrap/css/bootstrap.min.css' rel='stylesheet')
+  link(href='/plugins/bootstrap-select/css/bootstrap-select.min.css' rel='stylesheet')
+
+  //- iconos fontawesome
+  link(href='/plugins/fontawesome/css/font-awesome.min.css' rel='stylesheet')
+
+  //- galeria para expandir imagenes
+  link(href='/plugins/prettyphoto/css/prettyPhoto.css' rel='stylesheet')
+
+  //- estilos de carousel
+  link(href='/plugins/owl-carousel2/assets/owl.carousel.min.css' rel='stylesheet')
+  link(href='/plugins/owl-carousel2/assets/owl.theme.default.min.css' rel='stylesheet')
+
+  //- libreria para las animaciones
+  link(href='/plugins/animate/animate.min.css' rel='stylesheet')
+
+  //- configuracion de estilos template
+  link(href='/css/theme.css' rel='stylesheet')
+  link(href='/css/theme-red-2.css' rel='stylesheet')
+
+  //- estilos personalizados de sitio web
+  link(href='/css/styles.css' rel='stylesheet')
+
+  //- configuracion incial de javascript
+  script(src='/plugins/modernizr.custom.js')
+  script(src='/plugins/jquery/jquery-1.11.1.min.js')
+
+body(id="home" class="wide")
+
+//- inlcuye el cargado de pagina
+include ./common/preload
+
+//- clase contenedora principal
+.wrapper
+
+  //- incluye los modals de la pagina
+  include ./common/modals
+
+  //- header de pagina
+  include ./common/topbar
+
+  //- header de pagina
+  include ./common/header
+
+  //- contenido area
+  .content-area
+
+    //- contiene toda la pagina
+    block content
+
+  //- footer de pagina
+  include ./common/footer
+
+  //- Elemento para topbar
+  #to-top.to-top
+    i.fa.fa-angle-up
+
+  //- configuracion de paypal
+  script(src='https://www.paypalobjects.com/api/checkout.js')
+
+  //- plugins de sitio web
+  script(src='/plugins/bootstrap/js/bootstrap.min.js')
+  script(src='/plugins/bootstrap-select/js/bootstrap-select.min.js')
+
+  //- plugin para scroll to top
+  script(src='/plugins/superfish/js/superfish.min.js')
+
+  //- prettyPhoto is a jQuery based lightbox clone 
+  script(src='/plugins/prettyphoto/js/jquery.prettyPhoto.js')
+
+  //- plugin de carousel
+  script(src='/plugins/owl-carousel2/owl.carousel.min.js')
+
+  //- plugin jquery sticky
+  script(src='/plugins/jquery.sticky.min.js')
+
+  //- All easings provided by jQuery UI are drawn above, using an HTML canvas element
+  script(src='/plugins/jquery.easing.min.js')
+
+  //- configuracion de scroll
+  script(src='/plugins/jquery.smoothscroll.min.js')
+
+  //- plugin para consultas
+  script(src='/plugins/axios/axios.min.js')
+
+  //- script con la configuracion del tema
+  script(src='/js/theme/theme.js')
+
+  //- script con la configuracion del sistema
+  script(src='/js/config.js')
+
+  //- script con las funcionaes globales
+  script(src='/js/globals.js')
+
+  //- script generales de pagina
+  script(src='/js/pagina.js')
+
+  //- script de pagina home
+  script(src='/js/home.js')
+
+  //- script de pagina de tienda
+  script(src='/js/tienda.js')
+
+  //- script de pagina de producto
+  script(src='/js/producto.js')
+
+  //- script de pagina de producto
+  script(src='/js/pago.js')
+
+  //- script de pagina de producto
+  script(src='/js/contacto.js')
+
+  script.
+
+    //- eventos generales de la pagina
+    window.onload = async () =>  new Pagina().paginaEventos();
+
+

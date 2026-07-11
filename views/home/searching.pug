@@ -1,0 +1,26 @@
+section.page-section
+  .container
+    form(action="/tienda")
+
+      .row
+
+        .col-sm-12.col-md-5.col-lg-5
+
+          label(for="categoriasOptions" style="text-align: center; width: 100%;")
+            h3 Categoría
+
+          select#categoriasOptions(class="form-control" name='categoria')
+            option(value='') --- selecciona una opción --- 
+
+        .col-sm-12.col-md-5.col-lg-5
+
+          label(for="departamentosOptions" style="text-align: center; width: 100%;")
+            h3 Departamento
+
+          select#departamentosOptions(class="form-control" name='departamento')
+            option(value='') --- selecciona una opción --- 
+
+        .col-sm-12.col-md-2.col-lg-2
+          label(for="departamentosOptions" style="text-align: center; width: 100%; opacity: 0")
+            h3 Departamento
+          button.btn.btn-theme(type='submit') Buscar

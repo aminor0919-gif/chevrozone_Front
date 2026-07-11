@@ -1,0 +1,32 @@
+extends ../index
+block content
+
+  //- banners
+  include banners
+
+  //- banners
+  include searching
+
+  //- banners
+  include promociones
+
+  //- banners
+  include categories
+
+  //- banners
+  include products
+
+  //- seccion con anuncio de banner de envio
+  include anuncios
+
+  //- partners
+  include partners
+
+  //- seccion de regalos
+  include regalos
+
+  script.
+    //- eventos generales de la pagina
+    $(function(){
+      new Home().homeEventos();
+    }); 
